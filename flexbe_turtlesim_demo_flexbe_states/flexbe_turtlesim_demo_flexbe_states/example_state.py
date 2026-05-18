@@ -115,7 +115,7 @@ class ExampleState(EventState):
 
         # Normal calculation block
         try:
-            self._elapsed_time = ExampleState._node.get_clock().now() - self._state_enter_time
+            self._elapsed_time = self._node.get_clock().now() - self._state_enter_time
             if self._elapsed_time >= self._target_wait_time:
                 Logger.loginfo(f"execute for '{self._name}' state ({self.path}) @ {self.clock_time} "
                                f'- done waiting at {self.elapsed_seconds} seconds.')
@@ -143,7 +143,7 @@ class ExampleState(EventState):
         The following code is just for illustrating how the behavior logger works.
         Text logged by the behavior logger is sent to the operator and displayed in the GUI.
         """
-        self._state_enter_time = ExampleState._node.get_clock().now()
+        self._state_enter_time = self._node.get_clock().now()
         self._elapsed_time = Duration(seconds=0.0)
         self._return = None  # Clear return code on entry
 
@@ -157,7 +157,7 @@ class ExampleState(EventState):
         It can be used to stop possibly running processes started by on_enter.
         Nothing to do in this example.
         """
-        self._state_exit_time = ExampleState._node.get_clock().now()
+        self._state_exit_time = self._node.get_clock().now()
         Logger.loginfo(f"on_exit for '{self._name}' state ({self.path}) @ {self.clock_time} "
                        f'elapsed time = {self.elapsed_seconds} seconds.')
 
@@ -169,7 +169,7 @@ class ExampleState(EventState):
         because if anything failed, the behavior would not even be started.
         In this example, we use this event to set the correct start time.
         """
-        self._state_start_time = ExampleState._node.get_clock().now()
+        self._state_start_time = self._node.get_clock().now()
         Logger.loginfo(f"on_start for '{self._name}' state ({self.path}) @ {self.start_time} seconds "
                        f' time to wait = {self.target_seconds} seconds.')
 
@@ -180,7 +180,7 @@ class ExampleState(EventState):
         Use this event to clean up things like claimed resources.
         Nothing to do in this example.
         """
-        self._elapsed_time = ExampleState._node.get_clock().now() - self._state_start_time
+        self._elapsed_time = self._node.get_clock().now() - self._state_start_time
         Logger.loginfo(f"on_stop for '{self._name}' state ({self.path}) @ {self.clock_time} seconds "
                        f' total behavior instance elapsed time = {self.elapsed_seconds} seconds ')
         if self._state_enter_time is None:
