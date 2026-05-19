@@ -13,8 +13,9 @@
   <maintainer email="robotics@cnu.edu">David Conner</maintainer>
   <license>Apache-2.0</license>
 
-  <url>http://ros.org/wiki/flexbe</url>
+  <url type="website">https://github.com/FlexBE/flexbe_turtlesim_demo</url>
   <url type="bugtracker">https://github.com/FlexBE/flexbe_turtlesim_demo/issues</url>
+  <url type="repository">https://github.com/FlexBE/flexbe_turtlesim_demo</url>
 
   <exec_depend>flexbe_behavior_engine</exec_depend>
   <exec_depend>flexbe_webui</exec_depend>

@@ -9,10 +9,14 @@
        flexbe_turtlesim_demo_flexbe_behaviors references all implemented behaviors to
        provide a simple demonstration of FlexBE using the ROS Turtlesim packages.
     </description>
+    <author email="robotics@cnu.edu">David Conner</author>
     <maintainer email="robotics@cnu.edu">David Conner</maintainer>
     <license>Apache-2.0</license>
 
-    <exec_depend>rclcpp</exec_depend>
+    <url type="website">https://github.com/FlexBE/flexbe_turtlesim_demo</url>
+    <url type="bugtracker">https://github.com/FlexBE/flexbe_turtlesim_demo/issues</url>
+    <url type="repository">https://github.com/FlexBE/flexbe_turtlesim_demo</url>
+
     <exec_depend>rclpy</exec_depend>
 
     <test_depend>ament_copyright</test_depend>

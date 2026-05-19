@@ -9,8 +9,13 @@
       flexbe_turtlesim_demo_flexbe_states provides a collection of custom states to
       provide a simple demonstration of FlexBE using the ROS Turtlesim packages.
     </description>
+    <author email="robotics@cnu.edu">David Conner</author>
     <maintainer email="robotics@cnu.edu">David Conner</maintainer>
     <license>Apache-2.0</license>
+
+    <url type="website">https://github.com/FlexBE/flexbe_turtlesim_demo</url>
+    <url type="bugtracker">https://github.com/FlexBE/flexbe_turtlesim_demo/issues</url>
+    <url type="repository">https://github.com/FlexBE/flexbe_turtlesim_demo</url>
 
     <buildtool_depend>ament_cmake</buildtool_depend>
     <buildtool_depend>ament_cmake_python</buildtool_depend>
