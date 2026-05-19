@@ -113,7 +113,6 @@ class TimedCmdVelState(EventState):
         self._return = None  # reset the completion flag
         if self._cmd_topic:
             # Ensure that we publish at least one message before exit
-            Logger.localinfo(f'{self._name} : {self._twist}')
             self._pub.publish(self._cmd_topic, self._twist)
 
     def on_pause(self):

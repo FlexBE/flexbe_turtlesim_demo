@@ -109,8 +109,9 @@ class TestTimedCmdVelStateCleanup(unittest.TestCase):
 
         self.assertEqual([], completed_state._pub.messages)
 
+    @patch('flexbe_turtlesim_demo_flexbe_states.timed_cmd_vel_state.Logger.localinfo_throttle')
     @patch('flexbe_turtlesim_demo_flexbe_states.timed_cmd_vel_state.Logger.localinfo')
-    def test_on_resume_excludes_paused_time_from_completion(self, _localinfo):
+    def test_on_resume_excludes_paused_time_from_completion(self, _localinfo, _localinfo_throttle):
         """A long pause should not cause the state to complete immediately on resume."""
         state = self._make_state()
         clock = state._node.get_clock()
