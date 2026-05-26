@@ -23,6 +23,9 @@ instance that handles the actual calls. FlexBE uses a number of *Proxy* interfac
 a single access point to the node for publish, subscribing, and calling interfaces to other nodes. The onboard system
 maintains a single ROS `node` as its point of access to external nodes.
 
+Modern generated FlexBE behaviors call `initialize_flexbe_core(node)` during behavior initialization, so custom
+states do not need to call `ProxyServiceCaller.initialize(...)` themselves.
+
 
 ```python
 from rclpy.duration import Duration
@@ -66,8 +69,6 @@ class TeleportAbsoluteState(EventState):
 
         super().__init__(outcomes=['done', 'failed', 'call_timeout', 'unavailable'],
                          input_keys=['pose'])
-
-        ProxyServiceCaller.initialize(TeleportAbsoluteState._node)
 
         # Store state parameters for later use.
         self._call_timeout = Duration(seconds=call_timeout)

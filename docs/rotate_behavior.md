@@ -80,8 +80,6 @@ class RotateTurtleState(EventState):
         # Create the action client when building the behavior.
         # Using the proxy client provides asynchronous access to the result and status
         # and makes sure only one client is used, no matter how often this state is used in a behavior.
-        ProxyActionClient.initialize(RotateTurtleState._node)
-
         self._client = None
 
         # It may happen that the action client fails to send the action goal.
@@ -275,7 +273,9 @@ The `InputState` uses an action client that interacts with the `input_action_ser
 
 The `turtlesim` node provides a [`RotateAbsolute`](https://docs.ros2.org/foxy/api/turtlesim/action/RotateAbsolute.html) action server interface.
 
-Both of these FlexBE states make use of a [`ProxyActionClient`](https://github.com/FlexBE/flexbe_behavior_engine/blob/ros2-devel/flexbe_core/flexbe_core/proxy/proxy_action_client.py) that is set up in the `__init__` method of each state class.
+Both of these FlexBE states make use of a [`ProxyActionClient`](https://github.com/FlexBE/flexbe_behavior_engine/blob/ros2-devel/flexbe_core/flexbe_core/proxy/proxy_action_client.py).
+Modern generated FlexBE behaviors initialize proxy classes once with `initialize_flexbe_core(node)`, so custom states
+do not need to call `ProxyActionClient.initialize(...)` themselves before creating proxy instances.
 
 ```python
         self._client = ProxyActionClient({self._topic: RotateAbsolute},
@@ -284,7 +284,7 @@ Both of these FlexBE states make use of a [`ProxyActionClient`](https://github.c
 FlexBE uses "proxies" to provide a single interface for all states in a behavior.  This reduces the number of independent communication
 channels that are required.
 
-Typically you create the `_client` in the constructor, and then make use of the proxy instance as needed in `on_enter`, and `execute`.
+Typically you create the `_client` in `on_start`, and then make use of the proxy instance as needed in `on_enter`, and `execute`.
 
 If the state exits before the goal (e.g. if operator requests preemption), then we normally cancel the action goal `on_exit`.
 

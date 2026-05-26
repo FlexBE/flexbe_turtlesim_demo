@@ -44,8 +44,6 @@ class ClearTurtlesimState(EventState):
         """Set up the clear service state and its timeout behavior."""
         super().__init__(outcomes=['done', 'failed', 'unavailable'])
 
-        ProxyServiceCaller.initialize(ClearTurtlesimState._node)
-
         # Store state parameters for later use.
         self._wait_timeout = Duration(seconds=wait_timeout)
 

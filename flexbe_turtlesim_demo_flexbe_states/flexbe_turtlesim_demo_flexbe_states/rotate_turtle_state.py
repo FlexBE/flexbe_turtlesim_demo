@@ -75,8 +75,6 @@ class RotateTurtleState(EventState):
         # Create the action client when building the behavior.
         # Using the proxy client provides asynchronous access to the result and status
         # and makes sure only one client is used, no matter how often this state is used in a behavior.
-        ProxyActionClient.initialize(RotateTurtleState._node)
-
         self._client = None
 
         # It may happen that the action client fails to send the action goal.

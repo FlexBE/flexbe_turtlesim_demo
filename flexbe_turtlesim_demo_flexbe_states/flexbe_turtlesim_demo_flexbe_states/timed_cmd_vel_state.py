@@ -68,9 +68,8 @@ class TimedCmdVelState(EventState):
 
         # FlexBE uses "proxies" for publishers, subscribers, and service callers
         # so that all states in a behavior can share a single subscription/publisher
-        ProxyPublisher.initialize(TimedCmdVelState._node)  # the class must know the behavior node
-        self._pub = ProxyPublisher()
-        self._pub.create_publisher(cmd_topic, Twist)
+        self._publisher = ProxyPublisher()
+        self._publisher.create_publisher(cmd_topic, Twist)
 
     def execute(self, userdata):
         """
@@ -97,7 +96,7 @@ class TimedCmdVelState(EventState):
         # Normal operation
         if self._cmd_topic:
             Logger.localinfo_throttle(0.5, f'{self._name} : {self._twist}')
-            self._pub.publish(self._cmd_topic, self._twist)
+            self._publisher.publish(self._cmd_topic, self._twist)
 
         return None
 
@@ -113,7 +112,7 @@ class TimedCmdVelState(EventState):
         self._return = None  # reset the completion flag
         if self._cmd_topic:
             # Ensure that we publish at least one message before exit
-            self._pub.publish(self._cmd_topic, self._twist)
+            self._publisher.publish(self._cmd_topic, self._twist)
 
     def on_pause(self):
         """Stop motion while the behavior is paused with this state active."""
@@ -139,4 +138,4 @@ class TimedCmdVelState(EventState):
     def _publish_stop(self):
         """Publish a zero twist when we need to stop an in-flight open-loop command."""
         if self._cmd_topic:
-            self._pub.publish(self._cmd_topic, self._stop_twist)
+            self._publisher.publish(self._cmd_topic, self._stop_twist)

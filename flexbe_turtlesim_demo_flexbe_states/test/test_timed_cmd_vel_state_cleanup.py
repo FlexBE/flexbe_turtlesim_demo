@@ -64,7 +64,7 @@ class TestTimedCmdVelStateCleanup(unittest.TestCase):
     def _make_state(self):
         state = object.__new__(TimedCmdVelState)
         state._cmd_topic = '/turtle1/cmd_vel'
-        state._pub = _FakePublisher()
+        state._publisher = _FakePublisher()
         state._stop_twist = Twist()
         state._twist = Twist()
         state._node = _FakeNode()
@@ -83,8 +83,8 @@ class TestTimedCmdVelStateCleanup(unittest.TestCase):
         state.on_pause()
         state.on_stop()
 
-        self.assertEqual(2, len(state._pub.messages))
-        for topic, msg in state._pub.messages:
+        self.assertEqual(2, len(state._publisher.messages))
+        for topic, msg in state._publisher.messages:
             self.assertEqual('/turtle1/cmd_vel', topic)
             self.assertEqual(0.0, msg.linear.x)
             self.assertEqual(0.0, msg.angular.z)
@@ -96,8 +96,8 @@ class TestTimedCmdVelStateCleanup(unittest.TestCase):
 
         interrupted_state.on_exit(SimpleNamespace())
 
-        self.assertEqual(1, len(interrupted_state._pub.messages))
-        topic, msg = interrupted_state._pub.messages[0]
+        self.assertEqual(1, len(interrupted_state._publisher.messages))
+        topic, msg = interrupted_state._publisher.messages[0]
         self.assertEqual('/turtle1/cmd_vel', topic)
         self.assertEqual(0.0, msg.linear.x)
         self.assertEqual(0.0, msg.angular.z)
@@ -107,7 +107,7 @@ class TestTimedCmdVelStateCleanup(unittest.TestCase):
 
         completed_state.on_exit(SimpleNamespace())
 
-        self.assertEqual([], completed_state._pub.messages)
+        self.assertEqual([], completed_state._publisher.messages)
 
     @patch('flexbe_turtlesim_demo_flexbe_states.timed_cmd_vel_state.Logger.localinfo_throttle')
     @patch('flexbe_turtlesim_demo_flexbe_states.timed_cmd_vel_state.Logger.localinfo')

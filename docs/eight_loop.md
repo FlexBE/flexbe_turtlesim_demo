@@ -57,9 +57,8 @@ class TimedCmdVelState(EventState):
 
         # FlexBE uses "proxies" for publishers, subscribers, and service callers
         # so that all states in a behavior can share a single subscription/publisher
-        ProxyPublisher.initialize(TimedCmdVelState._node)  # the class must know the behavior node
-        self._pub = ProxyPublisher()
-        self._pub.createPublisher(cmd_topic, Twist)
+        self._publisher = ProxyPublisher()
+        self._publisher.createPublisher(cmd_topic, Twist)
 
     def execute(self, userdata):
         """Call this method periodically while the state is active."""
@@ -67,7 +66,7 @@ class TimedCmdVelState(EventState):
             # We have completed the state, and therefore must be blocked by autonomy level
             # Stop the robot, but and return the prior outcome
             if self._cmd_topic:
-                self._pub.publish(self._cmd_topic, Twist())
+                self._publisher.publish(self._cmd_topic, Twist())
 
             return self._return
 
@@ -82,7 +81,7 @@ class TimedCmdVelState(EventState):
         # Normal operation
         if self._cmd_topic:
             Logger.localinfo(f"{self._name} : {self._twist}")  # For initial debugging
-            self._pub.publish(self._cmd_topic, self._twist)
+            self._publisher.publish(self._cmd_topic, self._twist)
 
         return None
 
@@ -95,6 +94,9 @@ class TimedCmdVelState(EventState):
         self._start_time = self._node.get_clock().now()
         self._return = None  # reset the completion flag
 ```
+
+Modern generated FlexBE behaviors call `initialize_flexbe_core(node)` during behavior initialization, so custom
+states do not need to call `ProxyPublisher.initialize(...)` themselves.
 
 The `TimedCmdVelState` stores the start time `on_enter` and the published the specified command velocity to the 
 designated topic at *approximately* the desired update rate.  Again, FlexBE is best effort on timing and depends on 
@@ -145,4 +147,3 @@ the active state from the point of view of the top-level (or "root") state machi
 This example has demonstrated construction of an HFSM using a state machine container.
 
 [Back to the overview](quickstart_details.md#selectable-transitions)
-

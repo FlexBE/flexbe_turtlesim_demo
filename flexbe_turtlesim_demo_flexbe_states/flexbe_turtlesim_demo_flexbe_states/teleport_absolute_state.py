@@ -59,8 +59,6 @@ class TeleportAbsoluteState(EventState):
         super().__init__(outcomes=['done', 'failed', 'call_timeout', 'unavailable'],
                          input_keys=['pose'])
 
-        ProxyServiceCaller.initialize(TeleportAbsoluteState._node)
-
         # Store state parameters for later use.
         self._call_timeout = Duration(seconds=call_timeout)
         self._wait_timeout = Duration(seconds=wait_timeout)
