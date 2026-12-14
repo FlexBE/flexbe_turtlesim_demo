@@ -2,6 +2,10 @@
 Changelog for package flexbe_turtlesim_demo_flexbe_states
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+0.0.5 (2026-12-14)
+------------------
+* Add DrawPolylineState and SetPenState for closed-loop Turtlesim drawing, with unit tests
+
 0.0.4 (2026-03-25)
 ------------------
 * Behaviors, manifests, metadata, and tooling cleanup

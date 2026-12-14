@@ -2,6 +2,10 @@
 Changelog for package flexbe_turtlesim_demo_flexbe_behaviors
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+0.0.5 (2026-12-14)
+------------------
+* Add Three Sails generated behavior demonstrating DrawPolylineState and SetPenState
+
 0.0.4 (2026-05-11)
 ------------------
 * Reorganize images and documentation

@@ -51,6 +51,8 @@ Build your workspace:
 
 This page describes the TurtleSim tutorial, for an in-depth discussion of FlexBE capabilities refer to the [Examples](docs/examples.md).
 
+For an alternative TurtleSim demonstration see the [3-Sails example](docs/three_sails.md).
+
 See the main [FlexBE Documentation] for more information about the history and development of FlexBE, and
 for more information about loading and launching behaviors.
 

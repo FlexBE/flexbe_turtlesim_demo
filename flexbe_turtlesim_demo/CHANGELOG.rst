@@ -2,6 +2,10 @@
 Changelog for package flexbe_turtlesim_demo
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+0.0.5 (2026-12-14)
+------------------
+* Add a Three Sails demo guide and link it from the README
+
 0.0.4 (2026-03-25)
 ------------------
 * Clarify that default use_sim_time:=False is correct
